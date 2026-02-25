@@ -4,6 +4,7 @@
 #include <ranges>
 #include <stack>
 #include <vector>
+#include <expected>
 
 namespace geometry::convex_hull {
 
@@ -18,12 +19,13 @@ public:
     Point2D Top() { return s.back(); }
     Point2D NextToTop() { return *std::prev(s.end(), 2); }
 
-    std::vector<Point2D> &&Extract() && { return std::move(s); }
+    std::vector<Point2D> &&Extract() & { return std::move(s); }
 
 private:
     std::vector<Point2D> s;
 };
 
-GeometryResult<std::vector<Point2D>> GrahamScan(ReplaceMe points);
+//Ваш код здесь
+std::expected<std::vector<Point2D>, std::string> GrahamScan(std::span<Point2D> points) noexcept;
 
 }  // namespace geometry::convex_hull
