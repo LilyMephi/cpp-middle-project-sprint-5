@@ -33,7 +33,7 @@ struct Point2D {
     // Binary geometry operations
     double Dot(const Point2D &other) const { return x * other.x + y * other.y; }
     double Cross(const Point2D &other) { return x * other.y - y * other.x; }
-    double Length() { return std::sqrt(x * x + y * y); }
+    double Length() const { return std::sqrt(x * x + y * y); }
     double DistanceTo(const Point2D &other) const { return (*this - other).Length(); }
 
     Point2D Normalize() {

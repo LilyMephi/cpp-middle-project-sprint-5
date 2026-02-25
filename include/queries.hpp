@@ -235,6 +235,42 @@ struct ShapeToShapeDistanceVisitor {
     }
 };
 
+struct PointsExtractor {
+    std::vector<Point2D> &points;
+
+    void operator()(const Line &line) const {
+        points.reserve(points.size() + 2);
+        points.push_back(line.start);
+        points.push_back(line.end);
+    }
+
+    void operator()(const Triangle &triangle) const {
+        points.reserve(points.size() + 3);
+        points.push_back(triangle.a);
+        points.push_back(triangle.b);
+        points.push_back(triangle.c);
+    }
+
+    void operator()(const Rectangle &rect) const {
+        auto vert = rect.Vertices();
+        points.insert(points.end(), std::make_move_iterator(vert.begin()), std::make_move_iterator(vert.end()));
+    }
+
+    void operator()(const RegularPolygon &poly) const {
+        auto vert = poly.Vertices();
+        points.insert(points.end(), std::make_move_iterator(vert.begin()), std::make_move_iterator(vert.end()));
+    }
+
+    void operator()(const Circle &circle) const {
+        auto vert = circle.Vertices();
+        points.insert(points.end(), std::make_move_iterator(vert.begin()), std::make_move_iterator(vert.end()));
+    }
+
+    void operator()(const Polygon &poly) const {
+        auto vert = poly.Vertices();
+        points.insert(points.end(), std::make_move_iterator(vert.begin()), std::make_move_iterator(vert.end()));
+    }
+};
 
 /*
  * Функции-помощники

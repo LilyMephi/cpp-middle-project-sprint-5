@@ -16,7 +16,7 @@ auto DrawConfig() {
 
     // Disable gnuplot warnings
     auto f = figure(false);
-    f->backend()->run_command("unset warnings");
+    // f->backend()->run_command("warnings off");
     f->ioff();
     f->size(900, 900);
 
@@ -74,7 +74,7 @@ void Draw(std::span<geometry::Shape> shapes) {
                                }},
                    shape);
         // Add shape number
-        const auto center =  std::visit([](auto &s) -> Point2D { return s.Center(); }, shape);
+        const auto center = std::visit([](auto &s) -> Point2D { return s.Center(); }, shape);
         // shape.visit([](auto &&s) { return s.Center(); });
         auto t = text(center.x, center.y, std::to_string(index));
         t->font_size(14);

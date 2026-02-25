@@ -116,8 +116,8 @@ void PerformExtraShapeAnalysis(std::span<const Shape> shapes) {
      *     - Вывести 3 любые фигуры, которые находятся выше 50.0
      *     - Вывести фигуры с наименьшей и с наибольшей высотами
      */
-    std::ranges::for_each(shapes, [](const auto& shape){
-        if(queries::GetHeight(shape) > 3){
+    std::ranges::for_each(shapes, [](const auto &shape) {
+        if (queries::GetHeight(shape) > 3) {
             std::print("find shape with height greater than 3 {}\n", GetShapeType(shape));
         }
     });
@@ -174,16 +174,22 @@ int main() {
     //
     std::vector<Point2D> points;
 
-    std::ranges::for_each();
+    std::ranges::for_each(shapes, [&](const auto &shape) { std::visit(queries::PointsExtractor{points}, shape); });
 
     //
     // Находим список точек, для построения выпуклой оболочки - convex hull - алгоритмом Грэхема
     // Создаём из них объект класса `Polygon` и добавляем его в список shapes
     // Рисуем все фигуры
     //
+    auto res_graham = convex_hull::GrahamScan(points);
 
-    /* ваш код здесь */
+    if (res_graham.has_value()) {
+        shapes.push_back(geometry::Polygon(res_graham.value()));
+    } else {
+        std::print("Ошибка: {}\n", res_graham.error());
+    }
 
+    geometry::visualization::Draw(shapes);
     //
     // после изучения графика - нажмите Enter чтобы продолжить выполнение и построить 3ий график
     //
@@ -198,6 +204,12 @@ int main() {
         // После успешного завершения алгоритма - выведите результат для проверки
         // используя geometry::visualization::Draw
         //
+        auto result = geometry::triangulation::DelaunayTriangulation(points);
+        if (result.has_value()) {
+            geometry::visualization::Draw(result.value());
+        } else {
+            std::print("Ошибка: {}\n", result.error());
+        }
     }
     return 0;
 }
